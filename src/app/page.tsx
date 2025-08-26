@@ -1,102 +1,125 @@
-import Image from "next/image";
+"use client";
 
-export default function Home() {
+import { motion } from "framer-motion";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Brain, Mic, BarChart } from "lucide-react";
+import { useRouter } from "next/navigation";
+
+export default function LandingPage() {
+  const router = useRouter();
+
   return (
-    <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-              src/app/page.tsx
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
+    <div className="min-h-screen flex flex-col bg-gradient-to-br from-slate-900 via-gray-900 to-black text-white">
+      {/* ====== HERO SECTION ====== */}
+      <section className="relative flex flex-col items-center justify-center flex-1 text-center px-6 py-24">
+        {/* Subtle Motion Background */}
+        <motion.div
+          className="absolute inset-0 -z-10"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 0.4 }}
+          transition={{ duration: 2 }}
+        >
+          <div className="absolute -top-40 -left-40 w-[500px] h-[500px] rounded-full bg-indigo-500/30 blur-3xl animate-pulse" />
+          <div className="absolute bottom-0 right-0 w-[400px] h-[400px] rounded-full bg-purple-500/20 blur-3xl animate-pulse" />
+        </motion.div>
 
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+        <motion.h1
+          className="text-5xl md:text-6xl font-bold bg-gradient-to-r from-indigo-400 to-purple-400 bg-clip-text text-transparent"
+          initial={{ y: 20, opacity: 0 }}
+          animate={{ y: 0, opacity: 1 }}
+          transition={{ duration: 0.8 }}
+        >
+          Ace Your Next Interview with AI
+        </motion.h1>
+
+        <motion.p
+          className="mt-6 max-w-2xl text-lg text-gray-300"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 0.4 }}
+        >
+          Practice real-time voice interviews with an AI coach and get
+          personalized feedback to level up your career.
+        </motion.p>
+
+        <motion.div
+          className="mt-8 flex gap-4"
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.6 }}
+        >
+          <Button
+            size="lg"
+            className="bg-indigo-500 hover:bg-indigo-600 text-white shadow-xl rounded-xl"
+            onClick={() => router.push("/pages/schedule")}
           >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+            Schedule Interview
+          </Button>
+          <Button
+            size="lg"
+            variant="outline"
+            className="border-white/30 text-black hover:bg-white/10 rounded-xl"
+            onClick={() => router.push("/pages/signup")}
           >
-            Read our docs
-          </a>
+            Sign Up
+          </Button>
+        </motion.div>
+      </section>
+
+      {/* ====== FEATURES SECTION ====== */}
+      <section className="py-20 px-6 bg-black/40 backdrop-blur-xl border-t border-white/10">
+        <div className="max-w-5xl mx-auto text-center">
+          <h2 className="text-3xl font-semibold mb-12">Why Choose Us?</h2>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            {/* Feature 1 */}
+            <Card className="bg-white/5 border-white/10 backdrop-blur-md rounded-2xl shadow-lg">
+              <CardHeader>
+                <Brain className="w-10 h-10 text-indigo-400 mb-2" />
+                <CardTitle className="text-white">AI-Powered Interviews</CardTitle>
+              </CardHeader>
+              <CardContent className="text-gray-400">
+                Train with an advanced AI interviewer that adapts to your role and
+                skill level.
+              </CardContent>
+            </Card>
+
+            {/* Feature 2 */}
+            <Card className="bg-white/5 border-white/10 backdrop-blur-md rounded-2xl shadow-lg">
+              <CardHeader>
+                <Mic className="w-10 h-10 text-purple-400 mb-2" />
+                <CardTitle className="text-white">Voice Conversations</CardTitle>
+              </CardHeader>
+              <CardContent className="text-gray-400">
+                Experience natural voice interactions just like real interviews.
+              </CardContent>
+            </Card>
+
+            {/* Feature 3 */}
+            <Card className="bg-white/5 border-white/10 backdrop-blur-md rounded-2xl shadow-lg">
+              <CardHeader>
+                <BarChart className="w-10 h-10 text-pink-400 mb-2" />
+                <CardTitle className="text-white">Personalized Feedback</CardTitle>
+              </CardHeader>
+              <CardContent className="text-gray-400">
+                Get instant insights on communication, technical skills, and areas
+                of improvement.
+              </CardContent>
+            </Card>
+          </div>
         </div>
-      </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
+      </section>
+
+      {/* ====== FOOTER ====== */}
+      <footer className="py-6 text-center text-gray-400 text-sm border-t border-white/10">
+        <div className="flex flex-col md:flex-row items-center justify-center gap-4">
+          <p>© {new Date().getFullYear()} AI Interview Coach. All rights reserved.</p>
+          <div className="flex gap-6">
+            <a href="/about" className="hover:text-white">About</a>
+            <a href="/contact" className="hover:text-white">Contact</a>
+            <a href="/privacy" className="hover:text-white">Privacy</a>
+          </div>
+        </div>
       </footer>
     </div>
   );
