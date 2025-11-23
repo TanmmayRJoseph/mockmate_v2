@@ -1,10 +1,8 @@
-// env Sample file
-// 1. rename this file to .env
-// 2. fill the values
-===============================================================
+rename this file to .env and add your values here 
+
+
 DATABASE_URL=
 JWT_SECRET=
 GOOGLE_GEMINI_KEY=
-NEXT_PUBLIC_VAPI_KEY=
+NEXT_PUBLIC_VAPI_PUBLIC_KEY=
 DOMAIN=
-===============================================================

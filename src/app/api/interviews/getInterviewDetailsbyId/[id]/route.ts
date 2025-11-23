@@ -34,7 +34,7 @@ export async function GET(
       );
     }
 
-    const interviewId = params.id;
+    const interviewId = await params.id;
 
     // ✅ Fetch interview along with user info
     const [interview] = await db

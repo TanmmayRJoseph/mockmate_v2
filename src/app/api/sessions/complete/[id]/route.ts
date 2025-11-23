@@ -1,9 +1,10 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import { NextRequest, NextResponse } from "next/server";
 import { interviews, interviewSessions } from "@/db/schema";
 import db from "@/db/drizzle";
 import jwt from "jsonwebtoken";
 import ai from "@/utils/gemini";
-import { eq, and } from "drizzle-orm";
+import { eq } from "drizzle-orm";
 
 const JWT_SECRET = process.env.JWT_SECRET!;
 
@@ -18,15 +19,22 @@ export async function POST(
 
     if (!transcript || !Array.isArray(transcript)) {
       return NextResponse.json(
-        { success: false, error: "Transcript is required and must be an array" },
+        {
+          success: false,
+          error: "Transcript is required and must be an array",
+        },
         { status: 400 }
       );
     }
 
     // ✅ Verify JWT
+
     let decodedToken: any;
     try {
-      decodedToken = jwt.verify(req.cookies.get("token")?.value || "", JWT_SECRET);
+      decodedToken = jwt.verify(
+        req.cookies.get("token")?.value || "",
+        JWT_SECRET
+      );
     } catch {
       return NextResponse.json(
         { success: false, error: "Invalid or expired token" },
@@ -74,9 +82,10 @@ Transcript:
 ${JSON.stringify(transcript, null, 2)}
     `;
 
-    const model = ai.getGenerativeModel({ model: "gemini-1.5-flash" });
+    const model = ai.getGenerativeModel({ model: "gemini-2.0-flash-lite" });
     const response = await model.generateContent(prompt);
     let feedbackText = response.response.text();
+    console.log("🧩 Gemini raw text:", feedbackText);
 
     // ✅ Clean response (strip ```json and code fences)
     feedbackText = feedbackText.replace(/```json|```/g, "").trim();
@@ -95,6 +104,7 @@ ${JSON.stringify(transcript, null, 2)}
     try {
       feedback = JSON.parse(match[0]);
     } catch (err) {
+      console.log(err);
       console.error("Failed to parse JSON:", feedbackText);
       return NextResponse.json(
         { success: false, error: "Failed to parse feedback" },
@@ -103,7 +113,10 @@ ${JSON.stringify(transcript, null, 2)}
     }
 
     // ✅ Update interview status
-    await db.update(interviews).set({ status: "completed" }).where(eq(interviews.id, id));
+    await db
+      .update(interviews)
+      .set({ status: "completed" })
+      .where(eq(interviews.id, id));
 
     // ✅ Save transcript + feedback into interview_sessions
     try {
@@ -117,7 +130,10 @@ ${JSON.stringify(transcript, null, 2)}
         improvements: JSON.stringify(feedback.improvements),
       });
 
-      return NextResponse.json({ success: true, data: feedback, error: null }, { status: 200 });
+      return NextResponse.json(
+        { success: true, data: feedback, error: null },
+        { status: 200 }
+      );
     } catch (dbError: any) {
       console.error("DB insert failed:", dbError); // 🔴 show actual issue
       return NextResponse.json(
